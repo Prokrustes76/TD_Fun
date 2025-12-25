@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+</head>
+
+<header>
+  <style>
+    canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  </style>
+</header>
+
+<body>
+  <div id="game-wrapper">
+    <canvas id="map" width="850" height="600"></canvas>
+    <canvas id="game" width="700" height="500"></canvas>
+    </div>
+  </div>
+
+  <script src="button.js"></script>
+  <script src="panel.js"></script>
+  <script src="utils.js"></script>
+  <script src="karte.js"></script>
+  <script src="enemies.js"></script>
+  <script src="projectile.js"></script>
+  <script src="towers.js"></script>
+  <script src="game.js"></script>
+
+  <script>
+    let ctxMap,
+        ctxGame,
+        game
+
+    window.onload = _=> {
+      ctxMap = document.getElementById('map').getContext('2d')
+      ctxGame = document.getElementById('game').getContext('2d')
+      game = new Game()
+
+      loop()
+    }
+
+    function loop() {
+      game.karte.show()
+
+      game.loop()
+      requestAnimationFrame(loop)
+    }
+  </script>
+</body>
+</html>
